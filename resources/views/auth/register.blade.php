@@ -17,7 +17,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register.store') }}">
+    <form method="POST" action="{{ route('register.store') }}" class="auth-form">
         @csrf
 
         <div class="form-group">
@@ -66,7 +66,9 @@
             >
         </div>
 
-        <button type="submit">Daftar Sekarang</button>
+        <button type="submit" class="btn btn-primary btn-block">
+            Daftar Sekarang
+        </button>
     </form>
 
     <div class="link">

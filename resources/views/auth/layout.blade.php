@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +48,8 @@
             text-decoration: none;
         }
 
-        button, input {
+        button,
+        input {
             font: inherit;
         }
 
@@ -57,7 +58,7 @@
         }
 
         .site-header {
-            background: rgba(255,255,255,.95);
+            background: rgba(255, 255, 255, .95);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -132,6 +133,74 @@
             box-shadow: var(--shadow);
         }
 
+        /* Authentication form refinement */
+        .auth-page {
+            max-width: 440px;
+            padding: 38px;
+        }
+
+        .auth-page h1 {
+            margin: 0 0 8px;
+            color: var(--text);
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .auth-page .subtitle {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 17px;
+        }
+
+        .auth-form input {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            font-size: 14px;
+        }
+
+        .auth-form .btn {
+            min-height: 48px;
+            margin-top: 5px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .auth-page .link {
+            padding-top: 5px;
+        }
+
+        .auth-page .link a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-page .link a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .auth-page {
+                max-width: 100%;
+                padding: 28px 22px;
+            }
+        }
+
         .auth-heading {
             text-align: center;
             margin-bottom: 28px;
@@ -184,7 +253,7 @@
 
         input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(5,150,105,.10);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, .10);
         }
 
         input::placeholder {
@@ -1123,11 +1192,11 @@
             justify-content: center;
         }
 
-        .catalog-pagination nav > div:first-child {
+        .catalog-pagination nav>div:first-child {
             display: none;
         }
 
-        .catalog-pagination nav > div:last-child {
+        .catalog-pagination nav>div:last-child {
             display: flex;
             align-items: center;
             gap: 6px;
@@ -1163,7 +1232,6 @@
         .catalog-pagination span[aria-disabled="true"] {
             color: #b8c1bd;
         }
-
     </style>
 
     @stack('styles')
@@ -1184,22 +1252,22 @@
                 <a href="{{ route('products.index') }}">Beranda</a>
 
                 @auth
-                    <a href="{{ route('orders.index') }}">Pesanan Saya</a>
+                <a href="{{ route('orders.index') }}">Pesanan Saya</a>
                 @endauth
             </div>
 
             <div class="nav-actions">
                 @auth
-                    <span style="color:var(--muted);font-size:12px;">
-                        Halo, {{ auth()->user()->name }}
-                    </span>
+                <span style="color:var(--muted);font-size:12px;">
+                    Halo, {{ auth()->user()->name }}
+                </span>
                 @else
-                    <a href="{{ route('login') }}" class="btn btn-outline">
-                        Masuk
-                    </a>
-                    <a href="{{ route('register') }}" class="btn btn-primary">
-                        Daftar
-                    </a>
+                <a href="{{ route('login') }}" class="btn btn-outline">
+                    Masuk
+                </a>
+                <a href="{{ route('register') }}" class="btn btn-primary">
+                    Daftar
+                </a>
                 @endauth
             </div>
         </nav>
@@ -1207,11 +1275,11 @@
 
     <main class="page-container">
         @if (request()->routeIs('login', 'register'))
-            <section class="auth-page">
-                @yield('content')
-            </section>
-        @else
+        <section class="auth-page">
             @yield('content')
+        </section>
+        @else
+        @yield('content')
         @endif
     </main>
 
@@ -1228,4 +1296,5 @@
     @stack('scripts')
 
 </body>
+
 </html>
